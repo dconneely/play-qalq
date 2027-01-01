@@ -24,11 +24,11 @@ repos:
       - id: check-shebang-scripts-are-executable
       - id: detect-private-key
 
-  # The owner's shared hooks. check-pii skips the README's link to the live page, the third-party
-  # picture credit in the source register and mentions of Cochran, a designer of the HP-35, which
-  # contain the owner's name or part of it. It also skips embedded images, where a hostname can occur
-  # by chance. Four hooks run by hand; run the first three before publishing. check-links uses lychee,
-  # and external sites fail for reasons unrelated to a commit:
+  # The owner's shared hooks. check-pii skips the licence's copyright line, the README's link to the
+  # live page, the third-party picture credit in the source register and mentions of Cochran, a
+  # designer of the HP-35, which contain the owner's name or part of it. It also skips embedded
+  # images, where a hostname can occur by chance. Four hooks run by hand; run the first three before
+  # publishing. check-links uses lychee, and external sites fail for reasons unrelated to a commit:
   # `prek run --stage manual check-pii-files --all-files`
   # `prek run --stage manual check-pii-history`
   # `prek run --stage manual gitleaks-history`
@@ -43,6 +43,8 @@ repos:
       - &check-pii
         id: check-pii
         args:
+          - --skip-line
+          - 'LICENCE:^Copyright \(c\) [0-9]{4} [A-Z][a-z]+ [A-Z][a-z]+$'
           - --skip-line
           - 'README\.md:^Open it at <[^>]+>\.$'
           - --skip-line
