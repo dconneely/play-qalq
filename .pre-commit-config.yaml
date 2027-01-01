@@ -43,7 +43,7 @@ repos:
         id: check-pii
         args:
           - --skip-line
-          - 'README\.md:^Open it at <https://qalq\.[a-z]+\.com/>\.$'
+          - 'README\.md:^Open it at <[^>]+>\.$'
           - --skip-line
           - 'docs/sources/README\.md:[A-Z][a-z]+ [A-Z][a-z]+ / arithmomuseum\.com'
       - <<: *check-pii

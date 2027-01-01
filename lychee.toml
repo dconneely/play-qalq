@@ -1,0 +1,5 @@
+# The Gitleaks asset URL in .github/workflows/ci.yml is completed at run time from $ARCHIVE.
+# Exclude the unexpanded form so link checking covers the static links without reporting it.
+exclude = [
+  '\$ARCHIVE$',
+]
