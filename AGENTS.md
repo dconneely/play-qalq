@@ -61,6 +61,6 @@ provenance. Update it in the same commit as a change to any of those things.
 ## Deployment
 
 A push to `main` runs `.github/workflows/pages.yml`. It calls `ci.yml`, and publishes the static
-site only if every check there passes. It copies only the app files, research notes, licence notices
-and source register that it names. Add a new kind of published file there, and never publish
-`docs/sources/` or the whole repository.
+site only if every check there passes. It copies only the app files and the licence notices that it
+names. Add a new kind of published file there, and never publish Markdown files, `docs/sources/` or
+the whole repository.

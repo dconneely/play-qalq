@@ -38,12 +38,10 @@ jobs:
 
       - name: Assemble the site
         run: |
-          mkdir -p _site/css _site/js _site/docs/research _site/docs/sources _site/docs/licences
-          cp index.html LICENCE README.md _site/
+          mkdir -p _site/css _site/js _site/docs/licences
+          cp index.html LICENCE _site/
           cp css/*.css _site/css/
           cp -R js/. _site/js/
-          cp docs/research/*.md _site/docs/research/
-          cp docs/sources/README.md _site/docs/sources/
           cp docs/licences/* _site/docs/licences/
           find _site -type f | sort
 

@@ -194,7 +194,7 @@ only if all of these checks pass. Before publishing, run the manual hooks `check
 
 Every research note cites its facts inline with source tags and records URLs plus local file paths.
 Downloaded artefacts are kept in `docs/sources/<calculator>/` as a local research cache and are
-excluded by `.gitignore`; only `docs/sources/README.md` is published. The URLs in the research notes
+excluded by `.gitignore`; only `docs/sources/README.md` is tracked. The URLs in the research notes
 and that README allow the cache, including the two public-domain BDF fonts used for the LCD glyphs
 under `docs/sources/fonts/`, to be re-downloaded when needed. One Casio Bing thumbnail has no
 recorded source URL.

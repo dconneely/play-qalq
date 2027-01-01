@@ -4,6 +4,10 @@
 
 * text=auto eol=lf
 
+# Files that require CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
 # Show the enclosing heading in diff hunk headers.
 *.md text eol=lf diff=markdown
 
