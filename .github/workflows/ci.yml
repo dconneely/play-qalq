@@ -1,20 +1,18 @@
-# Runs the hooks and browser tests so that a pull request or a commit made without them is still
-# checked. It does not hold back a deployment: pages.yml runs the engine and
-# browser tests itself.
+# Runs the hooks, which include the engine tests, the secret scan and the browser tests. pages.yml
+# calls this workflow for each push to main, so a failure here also stops a deployment.
 name: CI
 
-# Pushes to main and pull requests, so a branch with an open pull request is not checked twice
 on:
-  push:
-    branches: [main]
   pull_request:
+  workflow_call:
   workflow_dispatch:
 
 permissions: {}
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  # Cancel a superseded pull request run, but let every push to main finish
+  # When pages.yml calls this, github.workflow is the name of that workflow
+  group: ${{ github.workflow }}-ci-${{ github.ref }}
+  # Cancel a superseded pull request run, but let every run on main finish
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -57,8 +55,6 @@ jobs:
 
   browser:
     name: Browser tests
-    # On a push to main, pages.yml runs them
-    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
