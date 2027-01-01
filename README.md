@@ -5,6 +5,8 @@ clickable objects. Every calculator keeps its own logic, display technology, key
 operating quirks. Switching between them changes the body, display, field notes, keyboard map and
 demonstration examples.
 
+Open it at <https://qalq.davidconneely.com/>.
+
 The initial collection:
 
 | Calculator                  | Year | Display                                              | Logic                                          |

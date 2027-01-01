@@ -1,7 +1,7 @@
 # Agent instructions
 
-`README.md` describes what QALQ does, how to run it, its checks and its provenance. Update it in the
-same commit as a change to any of those things.
+`README.md` describes what QALQ does, where to open it, how to run it, its checks and its
+provenance. Update it in the same commit as a change to any of those things.
 
 ## Constraints
 
@@ -37,7 +37,8 @@ same commit as a change to any of those things.
   `varcon-core-v5.0.8`. It belongs to another package in that repository.
 - The browser views are checked in headless Edge with Playwright scripts during development:
   switching calculators, running every demonstration, keyboard entry, notes and icon controls,
-  themes and mobile layout. Those scripts are development checks and are not part of the app.
+  themes and mobile layout. Those scripts are development checks only and are not part of the app,
+  repository or CI; keep the checked-in checks dependency-free.
 
 ## Documentation
 
@@ -47,6 +48,10 @@ same commit as a change to any of those things.
   download details in `docs/sources/README.md`.
 - Keep open work in `docs/plan/`. Delete a plan entry and its note when the work lands; plan notes
   are not published.
+- Keep documentation in its existing shape rather than adopting doc-kit: this file, `README.md`,
+  `CHANGELOG.md`, `docs/research/`, `docs/sources/README.md` and `docs/plan/` hold the working
+  rules, model facts, provenance and open work. The owner considered doc-kit on 2027-01-01 and kept
+  this structure; reconsider it if these documents outgrow what they can hold.
 - Use UK English spelling and grammar in prose and comments, and keep files ASCII unless a literal
   value needs otherwise. Commit subjects follow Conventional Commits and start in lower case.
 
