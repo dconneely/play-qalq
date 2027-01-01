@@ -1202,7 +1202,7 @@
 
   CasioFx83ESEngine.prototype.combineBinary = function (op, a, b) {
     var v, ex = null;
-    // Contextual percent: 150×20% = 30, 2500+15% = 2875, 3500−25% = 2625.
+    // Contextual percentage: 150×20% = 30, 2500+15% = 2875, 3500−25% = 2625.
     if (b && b.isPercent && ['+', '−', '×', '÷'].indexOf(op) >= 0) {
       var pv = b.pctOriginal;
       if (op === '+') v = a.v + a.v * pv / 100;

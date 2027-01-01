@@ -36,7 +36,7 @@
   var SCI_ROW4 = [
     { key: 'rcl', label: 'RCL', leg: G('STO'), aria: 'Recall; second: store' },
     { key: 'eng', label: 'ENG', leg: G('&#8592;'), aria: 'Engineering notation; second: shift left' },
-    { key: 'lparen', label: '(', leg: G('%'), aria: 'Open parenthesis; second: percent' },
+    { key: 'lparen', label: '(', leg: G('%'), aria: 'Open parenthesis; second: percentage' },
     { key: 'rparen', label: ')', leg: G(',') + ' ' + R('X'), aria: 'Close parenthesis; second: comma; alpha X' },
     { key: 'sd', label: 'S&#8660;D', leg: G('<span class="ca-frac-toggle">a<sup>b</sup>&frasl;<sub>c</sub> &#8660; d/c</span>') + ' ' + R('Y'), aria: 'Standard to decimal; second: fraction format; alpha Y' },
     { key: 'mplus', label: 'M+', leg: G('M&minus;') + ' ' + R('M'), aria: 'Memory plus; second: memory minus; alpha M' }

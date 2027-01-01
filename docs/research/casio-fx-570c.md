@@ -64,7 +64,7 @@ tags keyed to the source list at the end.
   first return to another mode [S1 PDF pp. 3, 40].
 - `AC` (all clear) clears everything except the independent memory and constant memories; `C` clears
   wrong entries and functional results during mixed calculations without erasing the pending
-  calculation [S1 PDF p. 4]. `SHIFT` invokes the alternate brown legends [S1 PDF p. 4].
+  calculation [S1 PDF p. 4]. `SHIFT` invokes the alternative brown legends [S1 PDF p. 4].
 
 ## Keyboard layout
 

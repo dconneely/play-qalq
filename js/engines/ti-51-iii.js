@@ -673,7 +673,7 @@
         if (b === 0) { this.enterError('Division by zero'); return; }
         r = a / b; break;
       case 'dpct':
-        if (b === 0) { this.enterError('Percent change'); return; }
+        if (b === 0) { this.enterError('Percentage change'); return; }
         r = (a - b) / b * 100; break;
       case '^':
         if (a < 0 || (a === 0 && b <= 0)) { this.enterError('Power'); return; }
@@ -907,7 +907,7 @@
         if (m === 0) { this.enterError('Division by zero'); return 0; }
         r = x / m; break;
       case 'dpct':
-        if (m === 0) { this.enterError('Percent change'); return 0; }
+        if (m === 0) { this.enterError('Percentage change'); return 0; }
         r = (x - m) / m * 100; break;
       case '^':
         if (x < 0 || (x === 0 && m <= 0)) { this.enterError('Power'); return 0; }

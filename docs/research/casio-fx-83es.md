@@ -118,7 +118,7 @@ provenance tags keyed to the source list.
 ## Basic calculations
 
 - Arithmetic follows the documented priority sequence: parenthesised functions; functions preceded
-  by values, powers and power roots, percent; fractions; prefix negative sign; statistical
+  by values, powers and power roots, percentage; fractions; prefix negative sign; statistical
   estimates; permutations and combinations; multiplication and division including omitted
   multiplication; addition and subtraction [S1 p. E-44].
 - The negative sign has lower priority than powers, so `(-2)^2 = 4` but `-2^2 = -4` [S1 p. E-44].
@@ -132,7 +132,7 @@ provenance tags keyed to the source list.
   E-20]. Results are reduced; if the total digits in a mixed fraction exceed 10, or if the
   calculation mixes fraction and decimal values, the result is decimal [S1 p. E-20].
 - Examples: `2/3 + 1/2 = 7/6`; `3 1/4 + 1 2/3 = 4 11/12`; `4 - 3 1/2 = 1/2` [S1 p. E-20].
-- Percent examples: `2% = 0.02`; `150 x 20% = 30`; 660 out of 880 is 75%; `2500 + 15% = 2875`;
+- Percentage examples: `2% = 0.02`; `150 x 20% = 30`; 660 out of 880 is 75%; `2500 + 15% = 2875`;
   `3500 - 25% = 2625`; `(168+98+734) - 20% = 800`; `(300+500)/500 = 160%`; 40 to 46 is 15% and 40 to
   48 is 20% [S1 p. E-21].
 - Sexagesimal entry uses degrees, minutes and seconds separators, for example 2 degrees 0 minutes 30
@@ -201,8 +201,8 @@ provenance tags keyed to the source list.
 ## Key layout reference
 
 The emulator's key identifiers match the photographed keypad [S2]. The printed legends used in the
-view are listed below with their primary and alternate functions as confirmed by the manual [S1 pp.
-E-1, E-6 to E-9, E-44].
+view are listed below with their primary and alternative functions as confirmed by the manual [S1
+pp. E-1, E-6 to E-9, E-44].
 
 | Key       | Primary                 | Shift                  | Alpha |
 | --------- | ----------------------- | ---------------------- | ----- |

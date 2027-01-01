@@ -1396,7 +1396,7 @@
   };
 
   /* ------------------------------------------------------------------ */
-  /* Percent, DMS, coordinate/register exchange                          */
+  /* Percentage, DMS, coordinate/register exchange                       */
   /* ------------------------------------------------------------------ */
 
   CasioFx570CEngine.prototype.percent = function () {

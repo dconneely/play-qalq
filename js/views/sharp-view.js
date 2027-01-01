@@ -60,7 +60,7 @@
     { key: 'dot', label: '&middot;', top: Y('DRG') + ' ' + Cy('&#931;x'), aria: 'Decimal point' },
     { key: 'chs', label: '&plusmn;', top: Y('DRG&#9654;') + ' ' + Cy('&#931;x<sup>2</sup>'), aria: 'Plus minus' },
     { key: 'exp', label: 'Exp', top: Y('&pi;'), aria: 'Exponent; second: pi' },
-    { key: 'equals', label: '=', top: Y('%'), aria: 'Equals; second: percent' }
+    { key: 'equals', label: '=', top: Y('%'), aria: 'Equals; second: percentage' }
   ];
 
   function SharpView(host, opts) {

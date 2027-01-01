@@ -142,7 +142,7 @@ the manual [S1 pp. 4-21].
   then right-arrow, `25 =` gives 1700 and `40 =` gives 2720. Pressing the right arrow a second time
   reverses the constant position, so `23 -` then right-arrow twice, `48 =` gives 25 and `14 =` gives
   -9 [S1 pp. 9-10].
-- Percent examples: `500 x 25 % = 125`, `120 / 400 % = 30`, `500 + 25 % = 625`, and
+- Percentage examples: `500 x 25 % = 125`, `120 / 400 % = 30`, `500 + 25 % = 625`, and
   `400 - 30 % = 280`; surcharge and discount cannot be used inside parentheses [S1 p. 12].
 - `2ndF` `RANDOM` generates a three-significant-digit pseudo-random number using memory F; storing
   zero in F restarts the series [S1 p. 12].

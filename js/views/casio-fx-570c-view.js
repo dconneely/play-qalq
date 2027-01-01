@@ -67,7 +67,7 @@
       { key: '0', label: '0', top: 'RND', aria: '0; shift: round' },
       { key: 'dot', label: '&middot;', top: 'RAN#', aria: 'Decimal point; shift: random number' },
       { key: 'exp', label: 'EXP', top: '&pi;', aria: 'Exponent; shift: pi' },
-      { key: 'equals', label: '=', top: '%', aria: 'Equals; shift: percent' },
+      { key: 'equals', label: '=', top: '%', aria: 'Equals; shift: percentage' },
       { key: 'mplus', label: 'M+', top: 'M&minus;', bot: B('DATA') + B('DEL'), aria: 'Memory plus; shift: memory minus; in statistics: DATA, shift: DEL' }
     ]
   ];

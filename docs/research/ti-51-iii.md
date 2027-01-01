@@ -20,9 +20,9 @@ this collection, with provenance tags keyed to the source list at the end.
   148 x 78 x 36 mm and 180 g at DATAMATH [S3], 8 x 14.7 x 3.4 cm and 187 g at the Virtual Museum of
   Calculators [S4], 147 x 79 x 35 mm at Thimet [S6] and 147 x 81 x 35 mm and 145 g at CALCUSEUM
   [S8]. It uses the same bulky wedge-shaped "Majestic" housing family as the TI-30: dark blue-black
-  plastic, thick at the display end and tapering toward the bottom. In front view the outline is a
+  plastic, thick at the display end and tapering towards the bottom. In front view the outline is a
   barrel or lens shape rather than a rectangle: the narrower rounded top widens along convex sides
-  to its full width about three-fifths of the way down, then curves back in again toward the base
+  to its full width about three-fifths of the way down, then curves back in again towards the base
   (relative width about 92 per cent at the top, 100 per cent at three-fifths height and 97-98 per
   cent near the bottom in the straight-on Arithmomuseum view) [S4, S10, S13].
 - The top of the face is a separate raised near-black module with rounded corners, set below a dark
@@ -110,7 +110,7 @@ parentheses is the second-function legend printed above it.
 
 - The calculator uses the Algebraic Operating System (AOS): expressions are entered as written, with
   nine parenthesis levels and four pending operations [S1 pp. 4, 17-18; S4].
-- Order of evaluation: special functions first, then percent change, then powers and roots, then
+- Order of evaluation: special functions first, then percentage change, then powers and roots, then
   multiplication and division, then addition and subtraction, then `=`; operations of equal priority
   run left to right [S1 pp. 15-16].
 - Worked manual example: `4 ÷ 5² × 7 + 3 × 0.5^60 cos =` gives `3.2413203` [S1 p. 16].
@@ -147,7 +147,7 @@ parentheses is the second-function legend printed above it.
   each function, for example `sinh` and `cosh` below 227.95592 in magnitude and `|x| < 1` for
   arctanh [S1 p. 23, p. 163].
 
-## Percent, constants, conversions and coordinate conversion
+## Percentages, constants, conversions and coordinate conversion
 
 - `%` converts the displayed number from a percentage to a decimal fraction [S1 p. 25].
 - `2nd %` (Δ%) computes the percentage change between two values: enter the new value, `2nd %`, the
@@ -236,7 +236,7 @@ parentheses is the second-function legend printed above it.
   precision rounded to the display, standard/scientific/engineering/Fix formats, and
   degree/radian/gradian modes.
 - Arithmetic precedence, parentheses (nine levels), four pending operations, the function set,
-  percent and Δ%, universal powers and roots, hyperbolic and inverse functions, the ten memories
+  percentage and Δ%, universal powers and roots, hyperbolic and inverse functions, the ten memories
   with STO/RCL/SUM/Prod/EXC, the unit and coordinate conversions, DMS conversion, the statistical
   and linear-regression routines, and the constant facility follow the manual rules summarised
   above.
@@ -260,7 +260,7 @@ parentheses is the second-function legend printed above it.
 - The view was recalibrated after the high-resolution Mulder Museum, Arithmomuseum and LastDodo
   front photographs became available [S11, S12, S14], with the shell outline checked against the
   calculator.org / Mark Bollman and Thimet photographs [S13]: the sides bend out from the narrower
-  rounded top, reach full width about three-fifths of the way down, and bend back in toward the
+  rounded top, reach full width about three-fifths of the way down, and bend back in towards the
   base. The left curved edge catches a blue-grey rim light while the right edge falls into shadow,
   as in the photographs. The dark display module sits below a shoulder of shell and carries a
   brighter champagne-metal frame around a 162-unit-tall LED window and a short 81-unit pebbled

@@ -170,7 +170,7 @@ test('TI-51-III: functions, powers, roots and angle modes', function () {
   assert.strictEqual(ti(['1', '0', '8', '0', 'sub', '4', 'sub', 'lparen', '2', 'add', '3', 'rparen', 'equals']).getDisplay().text, '1071.');
 });
 
-test('TI-51-III: percent, change percent, constant and display formats', function () {
+test('TI-51-III: percentage, percentage change, constant and display formats', function () {
   assert.strictEqual(ti(['4', '5', 'add', '5', 'pct']).getDisplay().text, '2.25');
   assert.strictEqual(ti(['4', '5', 'add', '5', 'pct', 'equals']).getDisplay().text, '47.25');
   assert.strictEqual(ti(['1', '1', '0', 'sub', '1', '5', 'pct', 'equals']).getDisplay().text, '93.5');
@@ -389,7 +389,7 @@ test('Casio: photograph expression in radians', function () {
   assert.strictEqual(casioOut(e), '7.007359984');
 });
 
-test('Casio: contextual percent and FIX/SCI formats', function () {
+test('Casio: contextual percentage and FIX/SCI formats', function () {
   assert.strictEqual(casioOut(casio(['1', '5', '0', 'mul', '2', '0', 'shift', 'lparen', 'equals'])), '30');
   assert.strictEqual(casioOut(casio(['2', '5', '0', '0', 'add', '1', '5', 'shift', 'lparen', 'equals'])), '2875');
   assert.strictEqual(casioOut(casio(['3', '5', '0', '0', 'sub', '2', '5', 'shift', 'lparen', 'equals'])), '2625');
@@ -539,7 +539,7 @@ test('Casio fx-570C: coordinate conversion and register exchange', function () {
   assert.strictEqual(r.getDisplay().summary, '60.');
 });
 
-test('Casio fx-570C: percent, fractions and sexagesimal', function () {
+test('Casio fx-570C: percentage, fractions and sexagesimal', function () {
   assert.strictEqual(casio570(['1', '5', '0', '0', 'mul', '1', '2', 'shift', 'equals']).getDisplay().summary, '180.');
   assert.strictEqual(casio570(['2', '5', '0', '0', 'add', '1', '5', 'shift', 'equals']).getDisplay().summary, '2875.');
   assert.strictEqual(casio570(['3', '5', '0', '0', 'sub', '2', '5', 'shift', 'equals']).getDisplay().summary, '2625.');

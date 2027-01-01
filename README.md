@@ -93,7 +93,7 @@ and the notes panel is open on wide screens and closed on narrow ones.
   functions, power and root precedence, `=` completion and percentage add-on/discount.
 - Red LED 8+2 display with standard, scientific (`EE`), engineering (`2nd EE`) and fixed-point
   formats, plus degree/radian/grad modes and hyperbolic, inverse and logarithmic functions.
-- Ten addressable memories (`STO`, `RCL`, `SUM`, `Prod`, `Exc`), constant calculations, percent
+- Ten addressable memories (`STO`, `RCL`, `SUM`, `Prod`, `Exc`), constant calculations, percentage
   change, the seven unit and DMS conversions, and polar/rectangular coordinates.
 - Statistics and linear regression: mean, sample standard deviation, variance, slope, intercept,
   correlation and x'/y' estimates.

@@ -1193,7 +1193,7 @@
   };
 
   SharpEL5020Engine.prototype.pressPercent = function () {
-    // Percent works as a postfix if no arithmetic operator is pending;
+    // Percentage works as a postfix if no arithmetic operator is pending;
     // after + - × ÷ it modifies the pending operator (add-on/discount).
     if (this.resultShown && this.expr.length === 0) {
       var v = this.dv.v / 100;

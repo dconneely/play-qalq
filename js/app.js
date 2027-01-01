@@ -50,11 +50,11 @@
         ['0-9 .', 'Digits'], ['+ &minus; * /', 'Operators'], ['Enter / =', 'Equals'],
         ['( )', 'Parentheses'], ['N', '2nd'], ['I', 'INV'], ['S / C / T', 'Sin / Cos / Tan'],
         ['L', 'Lnx'], ['E', 'e<sup>x</sup>'], ['R', '&radic;x'], ['Q', 'x&sup2;'], ['X', 'x&#8644;y'], ['V', 'y<sup>x</sup>'],
-        ['A', 'Percent'], ['H', '+/−'], ['J', '&Sigma;+'], ['Backspace / Esc', 'CE / CLR'], ['P', 'Power switch']
+        ['A', 'Percentage'], ['H', '+/−'], ['J', '&Sigma;+'], ['Backspace / Esc', 'CE / CLR'], ['P', 'Power switch']
       ],
       demos: [
         { name: 'Hierarchy in action', notation: '4 ÷ 5 x² × 7 + 3 × .5 yˣ 60 cos =', keys: ['4', 'div', '5', 'x2', 'mul', '7', 'add', '3', 'mul', 'dot', '5', 'pow', '6', '0', 'cos', 'equals'] },
-        { name: 'Add-on with percent', notation: '45 + 5 % =', keys: ['4', '5', 'add', '5', 'pct', 'equals'] },
+        { name: 'Percentage add-on', notation: '45 + 5 % =', keys: ['4', '5', 'add', '5', 'pct', 'equals'] },
         { name: 'Slope of paired data', notation: '(1, 2) (2, 4) Σ+ 2nd ÷', keys: ['1', 'xy', '2', 'splus', '2', 'xy', '4', 'splus', 'second', 'div'] },
         { name: 'Polar to rectangular', notation: '10 x⇄y 30 2nd x⇄y x⇄y', keys: ['1', '0', 'xy', '3', '0', 'second', 'xy', 'xy'] }
       ]
@@ -84,7 +84,7 @@
         { name: 'Algebraic precedence', notation: '23 + 4.5 − 53 =', keys: ['2', '3', 'add', '4', 'dot', '5', 'sub', '5', '3', 'equals'] },
         { name: 'Fractions and mixed numbers', notation: '4 5/6 × (3 1/4 + 1 2/3) ÷ 7 8/9 =', keys: ['4', 'frac', '5', 'frac', '6', 'mul', 'lparen', '3', 'frac', '1', 'frac', '4', 'add', '1', 'frac', '2', 'frac', '3', 'rparen', 'div', '7', 'frac', '8', 'frac', '9', 'equals'] },
         { name: 'Trigonometry with DMS', notation: 'cos 63°52′41″ =', keys: ['6', '3', 'dms', '5', '2', 'dms', '4', '1', 'dms', 'cos'] },
-        { name: 'Percent add-on', notation: '2500 + 15 % =', keys: ['2', '5', '0', '0', 'add', '1', '5', 'shift', 'equals'] },
+        { name: 'Percentage add-on', notation: '2500 + 15 % =', keys: ['2', '5', '0', '0', 'add', '1', '5', 'shift', 'equals'] },
         { name: 'Binary conversion and AND', notation: '1010 AND 1100 = 1000', keys: ['mode', '1', 'shift', 'eng', '1', '0', '1', '0', 'sqrt', '1', '1', '0', '0', 'equals'] }
       ]
     },

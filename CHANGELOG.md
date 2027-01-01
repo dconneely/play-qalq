@@ -39,3 +39,4 @@ because each change is published as soon as it is pushed.
 - Removed the "Research notes & provenance" link from the field notes panel.
 - Made the QALQ brand lockup inert so clicking it no longer switches back to the first calculator.
 - Published the site at its custom domain and linked it from the top of the README.
+- Changed "percent" to "percentage" in the demonstration names, keyboard summary and key labels.

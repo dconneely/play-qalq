@@ -21,7 +21,7 @@
     { k: 'clr', l: 'CLR', c: 'fn', leg: 'CA', lc: 'green', a: 'Clear; second: clear all' },
     /* row 2 */
     { k: 'inv', l: 'INV', c: 'fn', leg: '', a: 'Inverse' },
-    { k: 'pct', l: '%', c: 'fn', leg: '&Delta;%', a: 'Percent; second: percent change' },
+    { k: 'pct', l: '%', c: 'fn', leg: '&Delta;%', a: 'Percentage; second: percentage change' },
     { k: 'lnx', l: 'ln' + X, c: 'fn', leg: 'log', a: 'Natural logarithm; second: common logarithm' },
     { k: 'ex', l: 'e<sup>' + X + '</sup>', c: 'fn', leg: '10<sup>' + X + '</sup>', a: 'e to the x; second: 10 to the x' },
     { k: 'root', l: '<i class="ti-x">x</i>&radic;<i class="ti-y">y</i>', c: 'fn', leg: X + '!', a: 'x-th root of y; second: factorial' },
