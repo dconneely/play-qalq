@@ -1,0 +1,55 @@
+# Runs the hooks, which include the engine tests, so that a pull request or a commit made without them
+# is still checked. It does not hold back a deployment: pages.yml runs the engine tests itself.
+name: CI
+
+# Pushes to main and pull requests, so a branch with an open pull request is not checked twice
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Cancel a superseded pull request run, but let every push to main finish
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    name: Hooks, tests and secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full history for the Gitleaks scan
+          fetch-depth: 0
+          persist-credentials: false
+
+      # check-pii's patterns come from the committer's machine, gitleaks reads only staged changes, and
+      # actionlint is not installed here
+      - name: Run the hooks
+        env:
+          SKIP: check-pii,gitleaks,actionlint
+        run: |
+          pipx install prek==0.5.10
+          prek run --all-files --show-diff-on-failure
+
+      # The SHA-256 is from Gitleaks' own checksums file for this release
+      - name: Install Gitleaks
+        env:
+          ARCHIVE: gitleaks_8.30.1_linux_x64.tar.gz
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSLO "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/$ARCHIVE"
+          echo "$SHA256  $ARCHIVE" | sha256sum -c -
+          tar -xf "$ARCHIVE" gitleaks
+
+      - name: Scan the whole history for secrets
+        run: '"$RUNNER_TEMP/gitleaks" git --redact -v .'

@@ -1,0 +1,68 @@
+# Run by prek. `prek install` sets up the pre-commit and commit-msg hooks; default_stages keeps the
+# rest out of commit-msg. Gitleaks, actionlint, lychee and Node.js need to be on PATH.
+default_install_hook_types: [pre-commit, commit-msg]
+default_stages: [pre-commit]
+
+repos:
+  - repo: builtin
+    hooks:
+      - id: trailing-whitespace
+        # Keep the official OFL text verbatim
+        exclude: ^docs/licences/
+      - id: end-of-file-fixer
+      # Checks only: .gitattributes sets every file's line endings
+      - id: mixed-line-ending
+        args: [--fix=no]
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
+      # Windows and macOS checkouts are case-insensitive
+      - id: check-case-conflict
+      - id: check-added-large-files
+      - id: detect-private-key
+
+  # The owner's shared hooks. check-pii skips the third-party picture credit in the source register
+  # that shares the owner's first name. Four hooks run by hand; run the first three before
+  # publishing. check-links uses lychee, and external sites fail for reasons unrelated to a commit:
+  # `prek run --stage manual check-pii-files --all-files`
+  # `prek run --stage manual check-pii-history`
+  # `prek run --stage manual gitleaks-history`
+  # `prek run --stage manual check-links --all-files`
+  - repo: https://github.com/dconneely/hooks
+    rev: 7c97245ef1fae31fc626ab0c69d1c0caaeb9a5c9 # frozen: v0.6.0
+    hooks:
+      - id: lint-commit-msg
+      # Before lint-markdown, which cannot fix long lines
+      - id: format-markdown
+      - id: lint-markdown
+      - &check-pii
+        id: check-pii
+        args:
+          - --skip-line
+          - 'docs/sources/README\.md:[A-Z][a-z]+ [A-Z][a-z]+ / arithmomuseum\.com'
+      - <<: *check-pii
+        id: check-pii-msg
+      - <<: *check-pii
+        id: check-pii-files
+      - <<: *check-pii
+        id: check-pii-history
+      - id: check-links
+      - id: gitleaks
+      - id: gitleaks-history
+      - id: actionlint
+
+  # UK English spelling. Settings and narrow exemptions are in typos.toml.
+  - repo: https://github.com/crate-ci/typos
+    rev: 530a344fe896d73d3051f14d9985d10463c95fba # frozen: v1.53.0
+    hooks:
+      - id: typos
+        args: [--force-exclude]
+
+  - repo: local
+    hooks:
+      - id: node-test
+        name: node tests/engines.test.js (engine tests)
+        language: system
+        entry: node tests/engines.test.js
+        files: ^(js|tests)/.*\.js$
+        pass_filenames: false

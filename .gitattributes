@@ -1,0 +1,20 @@
+# Line endings
+#
+# Normalise every text file to LF in the repository, and check it out as LF on every platform.
+
+* text=auto eol=lf
+
+# Show the enclosing heading in diff hunk headers.
+*.md text eol=lf diff=markdown
+
+# Binary files.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.pdf binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary

@@ -1,0 +1,68 @@
+# Tests the engine and publishes the app to GitHub Pages. Only the files that the assembly step names
+# are published. The Pages source in the repository settings must be "GitHub Actions": publishing from
+# a branch would publish every file in it, including the ignored local source cache.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+# Let a deployment that has started finish, rather than leave the site part-way through one
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Test and assemble
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # With the Node.js that the runner image includes
+      - name: Run the engine tests
+        run: node tests/engines.test.js
+
+      - name: Assemble the site
+        run: |
+          mkdir -p _site/css _site/js _site/docs/research _site/docs/sources _site/docs/licences
+          cp index.html LICENCE README.md _site/
+          cp css/*.css _site/css/
+          cp -R js/. _site/js/
+          cp docs/research/*.md _site/docs/research/
+          cp docs/sources/README.md _site/docs/sources/
+          cp docs/licences/* _site/docs/licences/
+          find _site -type f | sort
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+  # Runs none of the repository's code, because it holds the permission to publish
+  deploy:
+    name: Deploy
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # Longer than the action's own limit of 10 minutes, so that it can cancel a stuck deployment
+    timeout-minutes: 15
+    permissions:
+      pages: write # Creates the deployment
+      id-token: write # Proves to Pages which workflow the deployment came from
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

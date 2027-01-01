@@ -1,0 +1,15 @@
+# Environment files and local agent settings
+.env
+.env.*
+.claude/settings.local.json
+
+# Editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local research cache: manuals, photographs, articles and font extracts are
+# downloaded on demand and not published. Keep the provenance README tracked.
+docs/sources/*
+!docs/sources/README.md

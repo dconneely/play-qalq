@@ -1,0 +1,46 @@
+# UK English spelling. Add an exemption only for a word the checker gets wrong: a proper name, a
+# standard keyword, or a domain term. Do not add a broad rule that would hide a real misspelling.
+[default]
+locale = "en-gb"
+
+extend-ignore-re = [
+  # Names set by CSS and HTML
+  "color-scheme",
+  "currentColor",
+  # SVG line-join keyword
+  "stroke-linejoin=\"miter\"",
+  # Sharp EL-5020 second-function key and the archived manual site name
+  "(?i)\\b2ndF\\b",
+  "(?i)\\bwass\\.net\\b",
+]
+
+extend-ignore-words-re = [
+  # Sharp EL-5020 Algebraic Expression Reserve mode
+  "(?i)^aer$",
+  # Casio fx-570C regression estimate key identifiers
+  "(?i)^[xy]hat$",
+  # HP-35 logic designer Chung C. Tung
+  "(?i)^tung$",
+]
+
+[files]
+# Official licence texts and this configuration
+extend-exclude = ["typos.toml", "LICENCE", "docs/licences/Cinzel-OFL.txt"]
+
+[type.css.extend-identifiers]
+# CSS Fonts standard value
+optimizeLegibility = "optimizeLegibility"
+
+[type.css.extend-words]
+# CSS property names and keywords
+color = "color"
+center = "center"
+
+[type.html.extend-words]
+# HTML standard `color-scheme` name
+color = "color"
+
+[type.js.extend-words]
+# Canvas and CSS property names and keywords
+color = "color"
+center = "center"
