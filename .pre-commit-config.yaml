@@ -24,10 +24,11 @@ repos:
       - id: check-shebang-scripts-are-executable
       - id: detect-private-key
 
-  # The owner's shared hooks. check-pii skips the README's link to the live page and the third-party
-  # picture credit in the source register, which contain the owner's name. Four hooks run by hand;
-  # run the first three before publishing. check-links uses lychee, and external sites fail for
-  # reasons unrelated to a commit:
+  # The owner's shared hooks. check-pii skips the README's link to the live page, the third-party
+  # picture credit in the source register and mentions of Cochran, a designer of the HP-35, which
+  # contain the owner's name or part of it. It also skips embedded images, where a hostname can occur
+  # by chance. Four hooks run by hand; run the first three before publishing. check-links uses lychee,
+  # and external sites fail for reasons unrelated to a commit:
   # `prek run --stage manual check-pii-files --all-files`
   # `prek run --stage manual check-pii-history`
   # `prek run --stage manual gitleaks-history`
@@ -46,6 +47,10 @@ repos:
           - 'README\.md:^Open it at <[^>]+>\.$'
           - --skip-line
           - 'docs/sources/README\.md:[A-Z][a-z]+ [A-Z][a-z]+ / arithmomuseum\.com'
+          - --skip-line
+          - '(README|docs/sources/README|docs/research/hp-35)\.md:[A-Z][a-z]+ (S\. )?Cochran'
+          - --skip-line
+          - 'css/calculators\.css:^ *background-image: url\("data:image/png;base64,[A-Za-z0-9+/=]+"\);$'
       - <<: *check-pii
         id: check-pii-msg
       - <<: *check-pii
