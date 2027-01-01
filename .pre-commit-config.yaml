@@ -50,7 +50,7 @@ repos:
           - --skip-line
           - 'docs/sources/README\.md:[A-Z][a-z]+ [A-Z][a-z]+ / arithmomuseum\.com'
           - --skip-line
-          - '(README|docs/sources/README|docs/research/hp-35)\.md:[A-Z][a-z]+ (S\. )?Cochran'
+          - '(README|docs/sources/README|docs/research/(0001-)?hp-35)\.md:[A-Z][a-z]+ (S\. )?Cochran'
           - --skip-line
           - 'css/calculators\.css:^ *background-image: url\("data:image/png;base64,[A-Za-z0-9+/=]+"\);$'
       - <<: *check-pii

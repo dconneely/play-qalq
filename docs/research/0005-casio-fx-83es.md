@@ -1,5 +1,9 @@
 # Casio fx-83ES research notes
 
+**Confidence:** high for behaviour, which rests on Casio's own guide, shared by five models that
+include this one. Medium for appearance, which was read from photographs, and for the formulas in
+Casio's separate appendix, which is not among the sources. No real fx-83ES was checked.
+
 Emulated model: Casio fx-83ES Scientific Calculator with Natural Display, sold from 2005 to 2010.
 This file records the facts used by `js/engines/casio-fx-83es.js` and `js/views/casio-view.js`, with
 provenance tags keyed to the source list.

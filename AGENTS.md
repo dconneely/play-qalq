@@ -48,13 +48,15 @@ provenance. Update it in the same commit as a change to any of those things.
 - Log each change that users can see in `CHANGELOG.md`, in the same commit, under the date it is
   published. Leave out internal refactors.
 - Put per-model facts and source URLs in the matching note under `docs/research/`, and source
-  download details in `docs/sources/README.md`.
+  download details in `docs/sources/README.md`. Name a new note `NNNN-title.md` with the next
+  number, never reuse a number, and state its confidence below the title, as doc-kit does.
 - Keep open work in `docs/plan/`. Delete a plan entry and its note when the work lands; plan notes
   are not published.
-- Keep documentation in its existing shape rather than adopting doc-kit: this file, `README.md`,
-  `CHANGELOG.md`, `docs/research/`, `docs/sources/README.md` and `docs/plan/` hold the working
-  rules, model facts, provenance and open work. The owner considered doc-kit on 2027-01-01 and kept
-  this structure; reconsider it if these documents outgrow what they can hold.
+- Apart from those names, keep documentation in its existing shape rather than adopting doc-kit:
+  this file, `README.md`, `CHANGELOG.md`, `docs/research/`, `docs/sources/README.md` and
+  `docs/plan/` hold the working rules, model facts, provenance and open work. The owner considered
+  doc-kit on 2027-01-01 and kept this structure; reconsider it if these documents outgrow what they
+  can hold.
 - Use UK English spelling and grammar in prose and comments, and keep files ASCII unless a literal
   value needs otherwise. Commit subjects follow Conventional Commits and start in lower case.
 

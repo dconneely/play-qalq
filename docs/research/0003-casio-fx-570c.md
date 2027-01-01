@@ -1,5 +1,8 @@
 # Casio fx-570C research notes
 
+**Confidence:** high for behaviour, which rests on Casio's own manual for this model. Medium for
+appearance, because only front photographs were found. No real fx-570C was checked.
+
 Emulated model: Casio fx-570C scientific calculator, sold from 1985 to 1989. This file records the
 facts used by `js/engines/casio-fx-570c.js` and `js/views/casio-fx-570c-view.js`, with provenance
 tags keyed to the source list at the end.

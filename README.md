@@ -184,13 +184,13 @@ only if all of these checks pass. Before publishing, run the manual hooks `check
 
 ## Research and provenance
 
-| Model                       | Research notes                   | Key sources                                                 |
-| --------------------------- | -------------------------------- | ----------------------------------------------------------- |
-| Hewlett-Packard HP-35       | `docs/research/hp-35.md`         | Operating manual, errata, HP Journal, design study, photos  |
-| Texas Instruments TI-51-III | `docs/research/ti-51-iii.md`     | TI-51-III and TI-55 manual PDFs, museum photographs         |
-| Casio fx-570C               | `docs/research/casio-fx-570c.md` | Operating instructions PDF and collector photographs        |
-| Sharp EL-5020               | `docs/research/sharp-el-5020.md` | EL-5020 / EC-4027 manual PDF and OCR, photographs, articles |
-| Casio fx-83ES               | `docs/research/casio-fx-83es.md` | Casio user guide PDF, Commons photographs                   |
+| Model                       | Research notes                        | Key sources                                                 |
+| --------------------------- | ------------------------------------- | ----------------------------------------------------------- |
+| Hewlett-Packard HP-35       | `docs/research/0001-hp-35.md`         | Operating manual, errata, HP Journal, design study, photos  |
+| Texas Instruments TI-51-III | `docs/research/0002-ti-51-iii.md`     | TI-51-III and TI-55 manual PDFs, museum photographs         |
+| Casio fx-570C               | `docs/research/0003-casio-fx-570c.md` | Operating instructions PDF and collector photographs        |
+| Sharp EL-5020               | `docs/research/0004-sharp-el-5020.md` | EL-5020 / EC-4027 manual PDF and OCR, photographs, articles |
+| Casio fx-83ES               | `docs/research/0005-casio-fx-83es.md` | Casio user guide PDF, Commons photographs                   |
 
 Every research note cites its facts inline with source tags and records URLs plus local file paths.
 Downloaded artefacts are kept in `docs/sources/<calculator>/` as a local research cache and are
@@ -235,7 +235,7 @@ QALQ is released under the MIT Licence. See `LICENCE` for the full licence text.
   implementation written from the published HP-35 operating manual, HP errata, Hewlett-Packard
   Journal articles, David Cochran's HP-35 design case study and black-box observations. It contains
   no HP ROM contents, microcode tables or copied emulator code. Its corrected behaviour
-  intentionally omits the early-firmware errata recorded in `docs/research/hp-35.md`.
+  intentionally omits the early-firmware errata recorded in `docs/research/0001-hp-35.md`.
 - LCD pixel glyphs are derived from u8g2's public-domain 5x7 and 4x6 BDF fonts
   (`https://github.com/olikraus/u8g2`, `tools/font/bdf/`). Calculator-style digits and a two-legged
   pi were substituted in `js/lib/pixelfont.js`.

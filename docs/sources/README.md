@@ -13,7 +13,7 @@ marketplace URLs may expire or block automated requests; the recorded URL remain
 ## Texas Instruments TI-51-III (`ti-51-iii/`)
 
 Sources for the TI-51-III, the European sibling of the TI-55, in the QALQ collection. Research
-notes: `docs/research/ti-51-iii.md`.
+notes: `docs/research/0002-ti-51-iii.md`.
 
 - `TI-51-III_Owners_Manual_1978.pdf` - 180-page scan of the _TI-51-III Owner's Manual_ (1978) from
   the Internet Archive, identifier `TI-51-IIIOwnersManualTesaxInstruments1978`, direct download
@@ -228,8 +228,8 @@ notes: `docs/research/ti-51-iii.md`.
 
 ## HP-35 (`hp-35/`)
 
-Research sources for the HP-35 emulation, keyed to `docs/research/hp-35.md`. All files are local
-research copies and are not redistributed by the application.
+Research sources for the HP-35 emulation, keyed to `docs/research/0001-hp-35.md`. All files are
+local research copies and are not redistributed by the application.
 
 - `HP35_Operating_Manual_1973_remake.pdf` - 52-page HP _HP-35 Operating Manual_ (1973-08, part
   00035-90008), colour scan reproduction. Literature item:
