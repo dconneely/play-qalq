@@ -16,6 +16,15 @@ updates:
     commit-message:
       prefix: ci
 
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: build
+
   # CI runs the hooks on each pull request, except those that ci.yml skips
   - package-ecosystem: pre-commit
     directory: /

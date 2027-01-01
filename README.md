@@ -154,6 +154,19 @@ statistics, exact forms, bases, fractions, physical constants, BASE-N logic and 
 node tests/engines.test.js
 ```
 
+The browser checks live in `tests/browser/` and use the dev-only `playwright-core` package to drive
+the real page from `file://` in headless Microsoft Edge or Google Chrome. They cover calculator
+switching, keypad and keyboard entry, every demonstration, theme, notes and sound persistence, and
+mobile layout. Install the test dependency and run both suites:
+
+```sh
+npm ci
+npm test
+```
+
+Set `BROWSER_CHANNEL=chrome` to force Chrome when both browsers are installed. The application still
+has no build step or runtime dependencies.
+
 With `prek` and the tools it runs (Gitleaks, actionlint, lychee and Node.js) on `PATH`, install the
 Git hooks once:
 
@@ -165,14 +178,9 @@ Run the hooks on every file with `prek run --all-files`. They check line endings
 whitespace, Markdown, UK spelling, commit messages, personal details, secrets and GitHub Actions
 workflows, and run the engine checks. `.github/workflows/ci.yml` runs them on pushes and pull
 requests, skipping the person-specific and local-tool checks and scanning the full history with
-Gitleaks instead. Before publishing, run the manual hooks `check-pii-files`, `check-pii-history`,
-`gitleaks-history` and `check-links`; `AGENTS.md` lists the commands.
-
-The browser views were exercised in headless Microsoft Edge with Playwright scripts during
-development: switching calculators, clicking every demonstration sequence, typing on the keyboard,
-checking the HP-35 keypad and display, the Casio fx-570C modes and displays, opening Setup, STAT and
-TABLE screens, and mobile/tablet layouts. Those Playwright scripts are development checks and are
-not required by the application.
+Gitleaks instead, and runs the browser suite in a separate job. Before publishing, run the manual
+hooks `check-pii-files`, `check-pii-history`, `gitleaks-history` and `check-links`; `AGENTS.md`
+lists the commands.
 
 ## Research and provenance
 
@@ -212,6 +220,9 @@ js/views/                  DOM builders, display renderers, keyboard maps
   casio-fx-570c-view.js
 js/lib/pixelfont.js        LCD pixel fonts generated from the u8g2 BDF files
 js/app.js                  Collection, stage, notes, sound, demo player
+tests/engines.test.js      Dependency-free engine checks
+tests/browser/             Playwright browser checks, helpers and runner
+package.json               Test scripts and dev-only Playwright dependency
 docs/research/             Per-model research notes with provenance and re-download URLs
 docs/sources/README.md     Source provenance and re-download URLs (rest of docs/sources/ is ignored)
 ```

@@ -1,0 +1,14 @@
+{
+  "name": "play-qalq",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Recreate five classic calculators in the browser",
+  "scripts": {
+    "test": "node tests/engines.test.js && node tests/browser/run.cjs",
+    "test:engines": "node tests/engines.test.js",
+    "test:browser": "node tests/browser/run.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

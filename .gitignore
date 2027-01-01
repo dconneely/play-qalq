@@ -3,6 +3,9 @@
 .env.*
 .claude/settings.local.json
 
+# Test dependencies
+node_modules/
+
 # Editor and operating system files
 .idea/
 .vscode/

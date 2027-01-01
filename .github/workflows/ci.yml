@@ -1,5 +1,5 @@
-# Runs the hooks, which include the engine tests, so that a pull request or a commit made without them
-# is still checked. It does not hold back a deployment: pages.yml runs the engine tests itself.
+# Runs the hooks and browser tests so that a pull request or a commit made without them is still
+# checked. It does not hold back a deployment: pages.yml runs the engine tests itself.
 name: CI
 
 # Pushes to main and pull requests, so a branch with an open pull request is not checked twice
@@ -53,3 +53,22 @@ jobs:
 
       - name: Scan the whole history for secrets
         run: '"$RUNNER_TEMP/gitleaks" git --redact -v .'
+
+  browser:
+    name: Browser tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The runner image provides Node.js, Microsoft Edge and Google Chrome
+      - name: Install the test dependency
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Run the browser tests
+        run: npm run test:browser

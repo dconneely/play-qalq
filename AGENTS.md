@@ -6,7 +6,8 @@ provenance. Update it in the same commit as a change to any of those things.
 ## Constraints
 
 - **Add no build step and no third-party runtime code.** The files in the repository are the files
-  that run. Keep `index.html` working from `file://` with classic scripts and relative paths.
+  that run. Keep `index.html` working from `file://` with classic scripts and relative paths. The
+  Playwright package is a dev-only test dependency and must not be loaded by the app or published.
 - **Keep the calculators faithful.** Each model has its own logic engine under `js/engines/` and its
   own view under `js/views/`. Manual examples and deliberate calculator quirks are covered by
   `tests/engines.test.js`; do not simplify them away.
@@ -27,18 +28,20 @@ provenance. Update it in the same commit as a change to any of those things.
 
 - `node tests/engines.test.js` runs the dependency-free engine checks. They cover manual examples
   and calculator-specific quirks for all five models.
+- `npm test` runs the engine checks and the Playwright browser suite in `tests/browser/`. The
+  browser suite uses the dev-only `playwright-core` package with Microsoft Edge or Google Chrome in
+  headless mode and drives the real page from `file://`; set `BROWSER_CHANNEL` to select a browser.
+  It covers calculator switching, every demonstration, keypad and keyboard entry, theme, notes and
+  sound controls, persistence and mobile layout. Run `npm ci` first.
 - `prek install` installs the pre-commit and commit-msg hooks. `prek run --all-files` runs the
   hooks. `.github/workflows/ci.yml` runs them on pushes and pull requests, skipping the
-  machine-specific and local-tool checks, and scans the full history with Gitleaks instead.
+  machine-specific and local-tool checks, scans the full history with Gitleaks instead, and runs the
+  browser tests in a separate job.
 - Before publishing, run the manual hooks: `prek run --stage manual check-pii-files --all-files`,
   `prek run --stage manual check-pii-history`, `prek run --stage manual gitleaks-history` and
   `prek run --stage manual check-links --all-files`.
 - Do not merge a `typos` hook update to a tag with a package name in it, such as
   `varcon-core-v5.0.8`. It belongs to another package in that repository.
-- The browser views are checked in headless Edge with Playwright scripts during development:
-  switching calculators, running every demonstration, keyboard entry, notes and icon controls,
-  themes and mobile layout. Those scripts are development checks only and are not part of the app,
-  repository or CI; keep the checked-in checks dependency-free.
 
 ## Documentation
 
