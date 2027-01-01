@@ -35,8 +35,8 @@ provenance. Update it in the same commit as a change to any of those things.
   sound controls, persistence and mobile layout. Run `npm ci` first.
 - `prek install` installs the pre-commit and commit-msg hooks. `prek run --all-files` runs the
   hooks. `.github/workflows/ci.yml` runs them on pushes and pull requests, skipping the
-  machine-specific and local-tool checks, scans the full history with Gitleaks instead, and runs the
-  browser tests in a separate job.
+  machine-specific and local-tool checks, and scans the full history with Gitleaks instead. It also
+  runs the browser tests, except on `main`, where `pages.yml` runs them.
 - Before publishing, run the manual hooks: `prek run --stage manual check-pii-files --all-files`,
   `prek run --stage manual check-pii-history`, `prek run --stage manual gitleaks-history` and
   `prek run --stage manual check-links --all-files`.
@@ -60,6 +60,7 @@ provenance. Update it in the same commit as a change to any of those things.
 
 ## Deployment
 
-A push to `main` publishes the static site with `.github/workflows/pages.yml`. The workflow copies
-only the app files, research notes, licence notices and source register that it names. Add a new
-kind of published file there, and never publish `docs/sources/` or the whole repository.
+A push to `main` publishes the static site with `.github/workflows/pages.yml`, if the engine and
+browser tests pass. The workflow copies only the app files, research notes, licence notices and
+source register that it names. Add a new kind of published file there, and never publish
+`docs/sources/` or the whole repository.

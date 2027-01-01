@@ -1,6 +1,7 @@
-# Tests the engine and publishes the app to GitHub Pages. Only the files that the assembly step names
-# are published. The Pages source in the repository settings must be "GitHub Actions": publishing from
-# a branch would publish every file in it, including the ignored local source cache.
+# Runs the engine and browser tests, then publishes the app to GitHub Pages if they pass. Only the
+# files that the assembly step names are published. The Pages source in the repository settings must
+# be "GitHub Actions": publishing from a branch would publish every file in it, including the
+# ignored local source cache.
 name: Deploy to GitHub Pages
 
 on:
@@ -48,10 +49,30 @@ jobs:
         with:
           path: _site
 
+  # Apart from the build job, so that no installed package can change the files that are published
+  browser:
+    name: Browser tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The runner image provides Node.js, Microsoft Edge and Google Chrome
+      - name: Install the test dependency
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Run the browser tests
+        run: npm run test:browser
+
   # Runs none of the repository's code, because it holds the permission to publish
   deploy:
     name: Deploy
-    needs: build
+    needs: [build, browser]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     # Longer than the action's own limit of 10 minutes, so that it can cancel a stuck deployment

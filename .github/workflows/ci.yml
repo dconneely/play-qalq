@@ -1,5 +1,6 @@
 # Runs the hooks and browser tests so that a pull request or a commit made without them is still
-# checked. It does not hold back a deployment: pages.yml runs the engine tests itself.
+# checked. It does not hold back a deployment: pages.yml runs the engine and
+# browser tests itself.
 name: CI
 
 # Pushes to main and pull requests, so a branch with an open pull request is not checked twice
@@ -56,6 +57,8 @@ jobs:
 
   browser:
     name: Browser tests
+    # On a push to main, pages.yml runs them
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

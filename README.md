@@ -178,9 +178,10 @@ Run the hooks on every file with `prek run --all-files`. They check line endings
 whitespace, Markdown, UK spelling, commit messages, personal details, secrets and GitHub Actions
 workflows, and run the engine checks. `.github/workflows/ci.yml` runs them on pushes and pull
 requests, skipping the person-specific and local-tool checks and scanning the full history with
-Gitleaks instead, and runs the browser suite in a separate job. Before publishing, run the manual
-hooks `check-pii-files`, `check-pii-history`, `gitleaks-history` and `check-links`; `AGENTS.md`
-lists the commands.
+Gitleaks instead. It also runs the browser suite, except on `main`, where
+`.github/workflows/pages.yml` runs both suites and publishes the site only if they pass. Before
+publishing, run the manual hooks `check-pii-files`, `check-pii-history`, `gitleaks-history` and
+`check-links`; `AGENTS.md` lists the commands.
 
 ## Research and provenance
 
